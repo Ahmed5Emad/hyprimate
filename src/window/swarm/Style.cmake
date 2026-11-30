@@ -43,6 +43,7 @@ endif()
 target_compile_definitions(hyprimate PRIVATE HYPRIMATE_SPRITE_DIR="${HYPRIMATE_SPRITE_DIR}"
     HYPRIMATE_EMBED_BUILTIN_SPRITES=${swarm_embed_builtin})
 set(swarm_sprite_files
+    "${swarm_default_sprite_dir}/bat.png"
     "${swarm_default_sprite_dir}/bird.png"
     "${swarm_default_sprite_dir}/cat.png"
     "${swarm_default_sprite_dir}/spider.png")

@@ -242,7 +242,7 @@ void CAnimationTransformer::preWindowRender(CRenderContext &ctx, CSurfacePassEle
         blur_box = CBox{position.x, position.y, data->w, data->h}.scale(data->pMonitor->m_scale).round();
     }
     IHyprRenderer::addPassElement(ctx, makeUnique<CContentSourcePass>(m_content_source, pass,
-        blur_box, !data || data->dontRound ? 0 : std::max(data->rounding - 1, 0),
+        blur_box, !data || data->dontRound ? 0 : std::max(data->rounding.max() - 1.F, 0.F),
         data ? data->roundingPower : 2, parent.get()));
     if (parent) { ctx.m_pass.add(std::move(parent)); }
 }

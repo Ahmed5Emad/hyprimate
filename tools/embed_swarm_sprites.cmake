@@ -8,7 +8,7 @@ get_filename_component(output_dir "${OUTPUT}" DIRECTORY)
 file(MAKE_DIRECTORY "${output_dir}")
 set(temporary "${OUTPUT}.tmp")
 file(WRITE "${temporary}" "#include \"window/swarm/SwarmEmbeddedSprites.hpp\"\n\nnamespace {\n")
-foreach(sprite IN ITEMS bird cat spider)
+foreach(sprite IN ITEMS bat bird cat spider)
     file(READ "${SOURCE_DIR}/${sprite}.png" png_hex HEX)
     string(LENGTH "${png_hex}" hex_length)
     if(hex_length EQUAL 0)
@@ -35,6 +35,7 @@ namespace hyprimate {
     std::span<const unsigned char> embedded_swarm_sprite(std::string_view name, bool enabled) noexcept {
         if (!enabled || name.contains('/')) return {};
         if (name.ends_with(".png")) name.remove_suffix(4);
+        if (name == "bat") return {bat, sizeof(bat) - 1};
         if (name == "bird") return {bird, sizeof(bird) - 1};
         if (name == "cat") return {cat, sizeof(cat) - 1};
         if (name == "spider") return {spider, sizeof(spider) - 1};

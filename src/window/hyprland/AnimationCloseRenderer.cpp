@@ -382,7 +382,7 @@ void CAnimationCloseRenderer::draw_item(
                     .damage = native.damage(),
                     .blur = BLUR.has_value(),
                     .blur_live = BLUR && !BLUR->xray,
-                    .blur_rounding = BLUR ? BLUR->round : 0.0,
+                    .blur_rounding = BLUR ? BLUR->round.max() : 0.0,
                     .blur_rounding_power = BLUR ? BLUR->roundingPower : 2.0,
                     .blur_box = BLUR ? BLUR->box : CBox{},
                     .blur_alpha = BLUR ? BLUR->alpha : 1.F,
